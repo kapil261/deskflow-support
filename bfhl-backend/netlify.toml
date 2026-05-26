@@ -1,0 +1,15 @@
+[build]
+  functions = "netlify/functions"
+
+# Route /bfhl → function
+[[redirects]]
+  from = "/bfhl"
+  to   = "/.netlify/functions/bfhl"
+  status = 200
+  force  = true
+
+[[redirects]]
+  from = "/bfhl/*"
+  to   = "/.netlify/functions/bfhl/:splat"
+  status = 200
+  force  = true

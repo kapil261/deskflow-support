@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0827CI231057</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 560px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+    .subtitle { font-size: 13px; color: #6b7280; margin-bottom: 28px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    textarea {
+      width: 100%;
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-family: 'Inter', monospace;
+      resize: vertical;
+      min-height: 90px;
+      outline: none;
+      transition: border-color 0.2s;
+      color: #1f2937;
+    }
+    textarea:focus { border-color: #6366f1; }
+    textarea.error { border-color: #ef4444; background: #fef2f2; }
+    .err-msg { font-size: 12px; color: #ef4444; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+    .submit-btn {
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px;
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.3px;
+    }
+    .submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(99,102,241,0.4); }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+    .spinner-wrap { display: flex; align-items: center; justify-content: center; padding: 24px; gap: 10px; color: #6b7280; font-size: 13px; }
+    .spinner { width: 22px; height: 22px; border: 3px solid #e5e7eb; border-top-color: #6366f1; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .divider { border: none; border-top: 1px solid #f3f4f6; margin: 24px 0; }
+    .filter-label { font-size: 12px; font-weight: 600; color: #374151; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .filter-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .filter-option { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 10px 14px; border: 2px solid #e5e7eb; border-radius: 8px; transition: all 0.15s; }
+    .filter-option:hover { border-color: #6366f1; background: #f5f3ff; }
+    .filter-option.selected { border-color: #6366f1; background: #f5f3ff; }
+    .filter-option input[type=checkbox] { accent-color: #6366f1; width: 16px; height: 16px; }
+    .filter-option-label { font-size: 13px; font-weight: 500; color: #1f2937; }
+    .result-section { margin-top: 4px; }
+    .result-group { margin-bottom: 16px; }
+    .result-group-title { font-size: 11px; font-weight: 700; color: #6366f1; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 6px; padding: 4px 10px; font-size: 13px; font-weight: 500; color: #374151; }
+    .chip.number { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .chip.alpha  { background: #f0fdf4; border-color: #bbf7d0; color: #15803d; }
+    .chip.high   { background: #fdf4ff; border-color: #e9d5ff; color: #7c3aed; }
+    .empty-chip  { font-size: 12px; color: #9ca3af; font-style: italic; }
+    .success-badge { display: inline-flex; align-items: center; gap: 6px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+    .prime-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-left: 8px; }
+    .prime-yes { background: #fef3c7; border: 1px solid #fde68a; color: #92400e; }
+    .prime-no  { background: #f3f4f6; border: 1px solid #e5e7eb; color: #6b7280; }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const BACKEND_URL = 'https://bfhl-backend-kapil261.netlify.app/bfhl';
+
+const FILTER_OPTIONS = [
+  { key: 'alphabets', label: 'Alphabets' },
+  { key: 'numbers',   label: 'Numbers' },
+  { key: 'highest',   label: 'Highest Lowercase Alphabet' },
+];
+
+function App() {
+  const [input, setInput]       = React.useState('{"data": ["M","1","334","4","B","Z","a","7"]}');
+  const [error, setError]       = React.useState('');
+  const [loading, setLoading]   = React.useState(false);
+  const [response, setResponse] = React.useState(null);
+  const [selected, setSelected] = React.useState([]);
+
+  function toggleFilter(key) {
+    setSelected(prev =>
+      prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]
+    );
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError('');
+    setResponse(null);
+    setSelected([]);
+
+    let parsed;
+    try {
+      parsed = JSON.parse(input);
+    } catch {
+      setError('Invalid JSON — please check your input.');
+      return;
+    }
+    if (!parsed.data || !Array.isArray(parsed.data)) {
+      setError('JSON must contain a "data" key with an array value.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const res = await fetch(BACKEND_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(parsed),
+      });
+      const json = await res.json();
+      setResponse(json);
+    } catch (err) {
+      setError('Network error — could not reach backend: ' + err.message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const showAlpha  = selected.includes('alphabets');
+  const showNums   = selected.includes('numbers');
+  const showHigh   = selected.includes('highest');
+  const anySelected = selected.length > 0;
+
+  return (
+    <div className="card">
+      <span className="badge">Bajaj Finserv Health</span>
+      <h1>BFHL Filter App</h1>
+      <p className="subtitle">Roll No: 0827CI231057 · Kapil Goyal</p>
+
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="json-input">JSON Input</label>
+        <textarea
+          id="json-input"
+          className={error ? 'error' : ''}
+          value={input}
+          onChange={e => { setInput(e.target.value); setError(''); }}
+          placeholder='{"data": ["A","1","b"]}'
+          spellCheck={false}
+        />
+        {error && <div className="err-msg">⚠ {error}</div>}
+        <button
+          type="submit"
+          className="submit-btn"
+          disabled={loading}
+          id="submit-btn"
+        >
+          {loading ? 'Submitting…' : 'Submit →'}
+        </button>
+      </form>
+
+      {loading && (
+        <div className="spinner-wrap">
+          <div className="spinner" />
+          Fetching response…
+        </div>
+      )}
+
+      {response && !loading && (
+        <>
+          <hr className="divider" />
+          <div style={{marginBottom: 16}}>
+            <span className="success-badge">✓ Success</span>
+            <span className={`prime-badge ${response.is_prime_found ? 'prime-yes' : 'prime-no'}`}>
+              {response.is_prime_found ? '🔢 Prime Found' : 'No Prime'}
+            </span>
+          </div>
+
+          <div className="filter-label">Filter Response</div>
+          <div className="filter-options">
+            {FILTER_OPTIONS.map(opt => (
+              <label key={opt.key} className={`filter-option ${selected.includes(opt.key) ? 'selected' : ''}`}>
+                <input
+                  type="checkbox"
+                  checked={selected.includes(opt.key)}
+                  onChange={() => toggleFilter(opt.key)}
+                  id={`filter-${opt.key}`}
+                />
+                <span className="filter-option-label">{opt.label}</span>
+              </label>
+            ))}
+          </div>
+
+          {anySelected && (
+            <div className="result-section">
+              {showAlpha && (
+                <div className="result-group">
+                  <div className="result-group-title">Alphabets</div>
+                  <div className="chip-list">
+                    {response.alphabets.length > 0
+                      ? response.alphabets.map((a, i) => <span key={i} className="chip alpha">{a}</span>)
+                      : <span className="empty-chip">none</span>}
+                  </div>
+                </div>
+              )}
+              {showNums && (
+                <div className="result-group">
+                  <div className="result-group-title">Numbers</div>
+                  <div className="chip-list">
+                    {response.numbers.length > 0
+                      ? response.numbers.map((n, i) => <span key={i} className="chip number">{n}</span>)
+                      : <span className="empty-chip">none</span>}
+                  </div>
+                </div>
+              )}
+              {showHigh && (
+                <div className="result-group">
+                  <div className="result-group-title">Highest Lowercase Alphabet</div>
+                  <div className="chip-list">
+                    {response.highest_lowercase_alphabet.length > 0
+                      ? response.highest_lowercase_alphabet.map((c, i) => <span key={i} className="chip high">{c}</span>)
+                      : <span className="empty-chip">none</span>}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
